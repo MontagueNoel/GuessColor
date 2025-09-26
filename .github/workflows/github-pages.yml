@@ -40,13 +40,14 @@ jobs:
           lower_owner=$(echo "$owner" | tr '[:upper:]' '[:lower:]')
           lower_repo=$(echo "$repo" | tr '[:upper:]' '[:lower:]')
           if [[ "$lower_repo" == "$lower_owner.github.io" ]]; then
-            echo "BASE_PATH=" >> "$GITHUB_ENV"
-            echo "base_path=" >> "$GITHUB_OUTPUT"
+            base_path=""
           else
-            echo "BASE_PATH=/$repo" >> "$GITHUB_ENV"
-            echo "base_path=/$repo" >> "$GITHUB_OUTPUT"
+            base_path="/$repo"
           fi
-          echo "Resolved BASE_PATH: '${BASE_PATH}'"
+          # Expose for subsequent steps and as step output
+          echo "BASE_PATH=${base_path}" >> "$GITHUB_ENV"
+          echo "base_path=${base_path}" >> "$GITHUB_OUTPUT"
+          echo "Resolved BASE_PATH: '${base_path}'"
 
       - name: Build frontend (static export)
         run: npm run build --workspace frontend
